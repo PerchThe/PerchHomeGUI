@@ -53,6 +53,7 @@ public class HomeGuiListener implements Listener {
         String nav = meta.getPersistentDataContainer().get(HomeGUI.PDC_KEY_NAV, PersistentDataType.STRING);
         if (raw == SLOT_PREV || "prev".equalsIgnoreCase(nav)) { gui.prevPage(p); return; }
         if (raw == SLOT_NEXT || "next".equalsIgnoreCase(nav)) { gui.nextPage(p); return; }
+        if (raw == HomeGUI.SLOT_PAGE || "sort".equalsIgnoreCase(nav)) { gui.cycleSortMode(p); return; }
 
         if (raw < HOME_START_SLOT || raw > HOME_END_SLOT) return;
 
@@ -81,6 +82,7 @@ public class HomeGuiListener implements Listener {
         }
 
         if (isLeft) {
+            Homegui.dataReader.incrementVisit(p.getUniqueId().toString(), homeName);
             p.closeInventory();
             p.performCommand("essentials:home " + homeName);
         }

@@ -28,6 +28,18 @@ import java.util.List;
 public class HomeEvents implements Listener {
 
     @EventHandler
+    public void onHomeCommand(org.bukkit.event.player.PlayerCommandPreprocessEvent event) {
+        String msg = event.getMessage().trim();
+        String lower = msg.toLowerCase();
+        if (lower.startsWith("/home ") || lower.startsWith("/ehome ")) {
+            String[] parts = msg.split("\\s+");
+            if (parts.length >= 2 && !parts[1].contains(":")) {
+                Homegui.dataReader.incrementVisit(event.getPlayer().getUniqueId().toString(), parts[1]);
+            }
+        }
+    }
+
+    @EventHandler
     public void onGuiActivation(InventoryClickEvent event) {
         if (event.getInventory().getHolder() instanceof me.perch.homegui.gui.HomeGUI) {
             event.setCancelled(true);

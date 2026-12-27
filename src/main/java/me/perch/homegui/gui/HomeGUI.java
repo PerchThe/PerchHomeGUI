@@ -31,9 +31,32 @@ public class HomeGUI implements InventoryHolder {
     public static final NamespacedKey PDC_KEY_HOME_NAME = new NamespacedKey(Homegui.PLUGIN, "home_name");
     public static final NamespacedKey PDC_KEY_NAV = new NamespacedKey(Homegui.PLUGIN, "nav");
 
+    public enum SortMode {
+        ALPHA("A–Z"),
+        MOST_VISITED("Most Visited"),
+        WORLD("By World");
+
+        public final String label;
+        SortMode(String label) { this.label = label; }
+
+        public SortMode next() {
+            SortMode[] vals = values();
+            return vals[(ordinal() + 1) % vals.length];
+        }
+
+        public static SortMode fromName(String raw) {
+            if (raw == null) return ALPHA;
+            for (SortMode m : values()) {
+                if (m.name().equalsIgnoreCase(raw)) return m;
+            }
+            return ALPHA;
+        }
+    }
+
     private final java.util.UUID playerUUID;
     private final List<Home> homes;
     private final String headerTemplate;
+    private SortMode sortMode;
     private int page = 0;
     private Inventory inv;
 
@@ -41,10 +64,43 @@ public class HomeGUI implements InventoryHolder {
         this.playerUUID = playerUUID;
         EssentialsReader reader = new EssentialsReader(playerUUID.toString());
         List<Home> hs = reader.getHomes();
-        this.homes = (hs != null) ? hs : new ArrayList<>();
+        this.homes = (hs != null) ? new ArrayList<>(hs) : new ArrayList<>();
         this.headerTemplate = Homegui.PLUGIN.getConfig().getString("gui-main-header", "&8Homes &7— &fPage %p&7/&f%tp");
         Homegui.dataReader.create(playerUUID.toString());
+        this.sortMode = SortMode.fromName(Homegui.dataReader.getSortMode(playerUUID.toString()));
+        sortHomes();
         this.inv = buildPageInventory(0);
+    }
+
+    public void cycleSortMode(Player player) {
+        this.sortMode = this.sortMode.next();
+        Homegui.dataReader.setSortMode(playerUUID.toString(), this.sortMode.name());
+        sortHomes();
+        this.page = 0;
+        Inventory fresh = buildPageInventory(0);
+        this.inv = fresh;
+        player.openInventory(fresh);
+    }
+
+    private void sortHomes() {
+        String uuidStr = playerUUID.toString();
+        switch (sortMode) {
+            case ALPHA -> homes.sort(Comparator.comparing(h -> h.getName().toLowerCase()));
+            case MOST_VISITED -> homes.sort((a, b) -> {
+                int va = Homegui.dataReader.getVisitCount(uuidStr, a.getName());
+                int vb = Homegui.dataReader.getVisitCount(uuidStr, b.getName());
+                int cmp = Integer.compare(vb, va);
+                if (cmp != 0) return cmp;
+                return a.getName().compareToIgnoreCase(b.getName());
+            });
+            case WORLD -> homes.sort((a, b) -> {
+                String wa = resolveWorldNameForDisplay(a.getWorld());
+                String wb = resolveWorldNameForDisplay(b.getWorld());
+                int cmp = wa.compareToIgnoreCase(wb);
+                if (cmp != 0) return cmp;
+                return a.getName().compareToIgnoreCase(b.getName());
+            });
+        }
     }
 
     public void open(Player player) {
@@ -119,9 +175,32 @@ public class HomeGUI implements InventoryHolder {
         inv.setItem(SLOT_PREV, navGlass(Material.RED_STAINED_GLASS_PANE, "§c« Previous page", "prev"));
         ItemStack bottomOrange = decorativePane(Material.ORANGE_STAINED_GLASS_PANE, "&7 ");
         for (int s = 46; s <= 52; s++) inv.setItem(s, bottomOrange);
+        inv.setItem(SLOT_PAGE, buildSortButton());
         inv.setItem(SLOT_NEXT, navGlass(Material.LIME_STAINED_GLASS_PANE, "§aNext page »", "next"));
 
         return inv;
+    }
+
+    private ItemStack buildSortButton() {
+        ItemStack it = new ItemStack(Material.COMPARATOR);
+        ItemMeta im = it.getItemMeta();
+        if (im != null) {
+            im.setDisplayName("§x§4§8§a§b§7§6§lSort: §f" + sortMode.label);
+            List<String> lore = new ArrayList<>();
+            lore.add("§7Click to switch sorting:");
+            for (SortMode m : SortMode.values()) {
+                if (m == sortMode) {
+                    lore.add("§x§7§d§b§5§9§7» §f" + m.label);
+                } else {
+                    lore.add("§8  " + m.label);
+                }
+            }
+            im.setLore(lore);
+            im.getPersistentDataContainer().remove(PDC_KEY_HOME_NAME);
+            im.getPersistentDataContainer().set(PDC_KEY_NAV, PersistentDataType.STRING, "sort");
+            it.setItemMeta(im);
+        }
+        return it;
     }
 
     private String formatTitle(String template, int currentPage, int totalPages) {
@@ -143,6 +222,10 @@ public class HomeGUI implements InventoryHolder {
             String nl = line.replace("{location}", location).replace("{world}", worldDisplay);
             nl = nl.contains("&") ? nl.replace("&", "§") : "§f" + nl;
             lore.add(nl);
+        }
+        int visits = Homegui.dataReader.getVisitCount(playerUUID.toString(), home.getName());
+        if (visits > 0) {
+            lore.add("§7Visits: §x§7§d§b§5§9§7" + visits);
         }
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
