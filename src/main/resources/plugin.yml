@@ -8,4 +8,4 @@ commands:
   home:
     description: Opens the HomeGUI screen.
     usage: /<command>
-    aliases: [homes]
+    aliases: [homes, h]
