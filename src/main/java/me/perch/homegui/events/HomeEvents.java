@@ -78,7 +78,7 @@ public class HomeEvents implements Listener {
                     player.sendMessage("§cYou must be holding an item in your main hand!");
                     return;
                 }
-                applyIcon(player, homeName, held.getType());
+                applyItemIcon(player, homeName, held);
                 player.closeInventory();
                 return;
             }
@@ -90,6 +90,16 @@ public class HomeEvents implements Listener {
                 player.closeInventory();
             }
         }
+    }
+
+    private void applyItemIcon(Player player, String homeName, ItemStack held) {
+        String itemName = getFriendlyName(held.getType());
+        Homegui.dataReader.writeItem(player.getUniqueId().toString(), homeName, held);
+        String msg = Homegui.PLUGIN.getConfig().getString("icon-select-message", "")
+                .replace("&", "§")
+                .replace("{home}", homeName)
+                .replace("{icon}", itemName);
+        player.sendMessage(msg);
     }
 
     private void applyIcon(Player player, String homeName, Material type) {

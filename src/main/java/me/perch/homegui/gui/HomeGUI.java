@@ -231,6 +231,7 @@ public class HomeGUI implements InventoryHolder {
         if (meta != null) {
             meta.setDisplayName(displayName);
             meta.setLore(lore);
+            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
             meta.getPersistentDataContainer().set(PDC_KEY_HOME_NAME, PersistentDataType.STRING, home.getName());
             meta.getPersistentDataContainer().remove(PDC_KEY_NAV);
             item.setItemMeta(meta);

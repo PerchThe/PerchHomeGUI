@@ -8,8 +8,10 @@ import org.bukkit.inventory.ItemStack;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
+import org.bukkit.inventory.meta.ItemMeta;
 
 public class PlayerDataReader {
 
@@ -90,9 +92,37 @@ public class PlayerDataReader {
             File dataFile = getFile(playerUUID);
             YamlConfiguration config = YamlConfiguration.loadConfiguration(dataFile);
             config.set(key, icon.name());
+            config.set("custom_items." + key, null);
             config.save(dataFile);
         } catch (IOException e) {
             Bukkit.getLogger().severe("Could not save data for " + playerUUID);
+        }
+    }
+
+    public void writeItem(String playerUUID, String key, ItemStack item) {
+        if (item == null || item.getType().isAir()) return;
+        try {
+            File dataFile = getFile(playerUUID);
+            YamlConfiguration config = YamlConfiguration.loadConfiguration(dataFile);
+            config.set(key, item.getType().name());
+
+            if (item.hasItemMeta()) {
+                ItemStack clean = item.clone();
+                clean.setAmount(1);
+                ItemMeta meta = clean.getItemMeta();
+                if (meta != null) {
+                    meta.displayName(null);
+                    meta.lore(null);
+                    clean.setItemMeta(meta);
+                }
+                String encoded = Base64.getEncoder().encodeToString(clean.serializeAsBytes());
+                config.set("custom_items." + key, encoded);
+            } else {
+                config.set("custom_items." + key, null);
+            }
+            config.save(dataFile);
+        } catch (IOException e) {
+            Bukkit.getLogger().severe("Could not save item icon for " + playerUUID);
         }
     }
 
@@ -100,6 +130,18 @@ public class PlayerDataReader {
         File dataFile = getFile(playerUUID);
         if (dataFile.exists()) {
             YamlConfiguration config = YamlConfiguration.loadConfiguration(dataFile);
+
+            String encoded = config.getString("custom_items." + homeName);
+            if (encoded != null && !encoded.isEmpty()) {
+                try {
+                    ItemStack restored = ItemStack.deserializeBytes(Base64.getDecoder().decode(encoded));
+                    if (restored != null && !restored.getType().isAir()) {
+                        restored.setAmount(1);
+                        return restored;
+                    }
+                } catch (Throwable ignored) {}
+            }
+
             String name = config.getString(homeName);
             if (name != null) {
                 // matchMaterial is better than getMaterial as it handles some legacy names
@@ -123,6 +165,7 @@ public class PlayerDataReader {
             if (dataFile.exists()) {
                 YamlConfiguration config = YamlConfiguration.loadConfiguration(dataFile);
                 config.set(homeName, null);
+                config.set("custom_items." + homeName, null);
                 config.save(dataFile);
             }
         } catch (IOException e) {
