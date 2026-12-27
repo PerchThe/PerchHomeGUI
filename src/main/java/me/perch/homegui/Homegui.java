@@ -25,10 +25,16 @@ public class Homegui extends JavaPlugin {
         // Register commands (defensive against null if plugin.yml is missing entries)
         HomeCommand homeExecutor = new HomeCommand();
         PluginCommand homeCmd = getCommand(HomeCommand.HOME);
-        if (homeCmd != null) homeCmd.setExecutor(homeExecutor);
+        if (homeCmd != null) {
+            homeCmd.setExecutor(homeExecutor);
+            homeCmd.setTabCompleter(homeExecutor);
+        }
 
         PluginCommand hCmd = getCommand(HomeCommand.H);
-        if (hCmd != null) hCmd.setExecutor(homeExecutor);
+        if (hCmd != null) {
+            hCmd.setExecutor(homeExecutor);
+            hCmd.setTabCompleter(homeExecutor);
+        }
 
         getLogger().info("[HomeGUI] Enabled.");
     }

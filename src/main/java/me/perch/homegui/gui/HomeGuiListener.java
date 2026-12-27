@@ -66,7 +66,7 @@ public class HomeGuiListener implements Listener {
 
         if (isRight && isShift) {
             p.closeInventory();
-            p.performCommand("essentials:delhome " + homeName);
+            org.bukkit.Bukkit.dispatchCommand(p, "edelhome " + homeName);
             Homegui.dataReader.removeIcon(p.getUniqueId().toString(), homeName);
             return;
         }
@@ -84,7 +84,7 @@ public class HomeGuiListener implements Listener {
         if (isLeft) {
             Homegui.dataReader.incrementVisit(p.getUniqueId().toString(), homeName);
             p.closeInventory();
-            p.performCommand("essentials:home " + homeName);
+            org.bukkit.Bukkit.dispatchCommand(p, "ehome " + homeName);
         }
     }
 }
