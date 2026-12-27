@@ -1,7 +1,19 @@
 package me.perch.homegui.events;
 
+import io.papermc.paper.dialog.Dialog;
+import io.papermc.paper.registry.data.dialog.ActionButton;
+import io.papermc.paper.registry.data.dialog.DialogBase;
+import io.papermc.paper.registry.data.dialog.action.DialogAction;
+import io.papermc.paper.registry.data.dialog.input.DialogInput;
+import io.papermc.paper.registry.data.dialog.type.DialogType;
 import me.perch.homegui.Homegui;
 import me.perch.homegui.gui.ChangeIconGUI;
+import me.perch.homegui.playerdata.Home;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickCallback;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -9,6 +21,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.List;
 
 public class HomeEvents implements Listener {
 
@@ -30,23 +45,96 @@ public class HomeEvents implements Listener {
             event.setCancelled(true);
             if (event.getClickedInventory().getType() == InventoryType.PLAYER) return;
 
+            int slot = event.getSlot();
+            String playerID = player.getUniqueId().toString();
+            Home home = ChangeIconGUI.homes.get(playerID);
+            if (home == null) {
+                player.closeInventory();
+                return;
+            }
+            String homeName = home.getName();
+
+            if (slot == ChangeIconGUI.SLOT_CUSTOM_ICON) {
+                player.closeInventory();
+                openCustomIconDialog(player, homeName);
+                return;
+            }
+
+            if (slot == ChangeIconGUI.SLOT_HELD_ITEM) {
+                ItemStack held = player.getInventory().getItemInMainHand();
+                if (held == null || held.getType().isAir() || !held.getType().isItem()) {
+                    player.sendMessage("§cYou must be holding an item in your main hand!");
+                    return;
+                }
+                applyIcon(player, homeName, held.getType());
+                player.closeInventory();
+                return;
+            }
+
+            if (slot >= 45) return; // bottom bar filler
+
             if (event.getClick() == ClickType.LEFT) {
-                String itemName = getFriendlyName(type);
-                String playerID = player.getUniqueId().toString();
-                String homeName = ChangeIconGUI.homes.get(playerID).getName();
-
-                // Use the material directly
-                Homegui.dataReader.write(playerID, homeName, type);
-
-                String msg = Homegui.PLUGIN.getConfig().getString("icon-select-message", "")
-                        .replace("&", "§")
-                        .replace("{home}", homeName)
-                        .replace("{icon}", itemName);
-
-                player.sendMessage(msg);
+                applyIcon(player, homeName, type);
                 player.closeInventory();
             }
         }
+    }
+
+    private void applyIcon(Player player, String homeName, Material type) {
+        String itemName = getFriendlyName(type);
+        Homegui.dataReader.write(player.getUniqueId().toString(), homeName, type);
+        String msg = Homegui.PLUGIN.getConfig().getString("icon-select-message", "")
+                .replace("&", "§")
+                .replace("{home}", homeName)
+                .replace("{icon}", itemName);
+        player.sendMessage(msg);
+    }
+
+    private void openCustomIconDialog(Player player, String homeName) {
+        Dialog dialog = Dialog.create(builder -> builder.empty()
+                .base(DialogBase.builder(Component.text("Custom Home Icon", TextColor.color(0x48ab76)))
+                        .canCloseWithEscape(true)
+                        .inputs(List.of(
+                                DialogInput.text("icon_name", Component.text("Item / Block Name (e.g. cherry_sapling)"))
+                                        .build()
+                        ))
+                        .build()
+                )
+                .type(DialogType.confirmation(
+                        ActionButton.builder(Component.text("Set Icon", NamedTextColor.GREEN))
+                                .action(DialogAction.customClick(
+                                        (view, audience) -> {
+                                            if (!(audience instanceof Player p)) return;
+                                            String raw = view.getText("icon_name");
+                                            Bukkit.getScheduler().runTask(Homegui.PLUGIN, () -> {
+                                                if (raw == null || raw.isBlank()) {
+                                                    p.sendMessage("§cPlease enter a valid Minecraft item name.");
+                                                    return;
+                                                }
+                                                String normalized = raw.trim().toUpperCase().replace(' ', '_');
+                                                if (normalized.startsWith("MINECRAFT:")) {
+                                                    normalized = normalized.substring("MINECRAFT:".length());
+                                                }
+                                                Material mat = Material.matchMaterial(normalized);
+                                                if (mat == null || mat.isAir() || !mat.isItem()) {
+                                                    p.sendMessage("§cUnknown or unobtainable item: §f" + raw.trim());
+                                                    return;
+                                                }
+                                                applyIcon(p, homeName, mat);
+                                            });
+                                        },
+                                        ClickCallback.Options.builder().uses(1).build()
+                                ))
+                                .build(),
+                        ActionButton.builder(Component.text("Cancel", NamedTextColor.RED))
+                                .action(DialogAction.customClick(
+                                        (view, audience) -> {},
+                                        ClickCallback.Options.builder().uses(1).build()
+                                ))
+                                .build()
+                ))
+        );
+        player.showDialog(dialog);
     }
 
     private String format(String s) {
