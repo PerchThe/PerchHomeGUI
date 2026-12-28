@@ -26,32 +26,28 @@ public class HomeCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
+        // Handle /h reload and /home reload (h is an alias of home, so cmd.getName() is always "home")
+        if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
+            if (!(sender instanceof Player) || sender.hasPermission("home.rl") || sender.isOp()) {
+                Homegui.PLUGIN.reloadConfig();
+                sender.sendMessage("§7[§eHomeGUI§7]§f: Config file reloaded");
+                return true;
+            } else if (label.equalsIgnoreCase(H)) {
+                sender.sendMessage(ChatColor.RED + "You do not have permission to use that!");
+                return true;
+            }
+        }
+
         if (sender instanceof Player player) {
-            if (cmd.getName().equalsIgnoreCase(HOME)) {
-                if (args.length == 0) {
-                    HomeGUI gui = new HomeGUI(player.getUniqueId());
-                    player.openInventory(gui.getInventory());
-                } else {
-                    String target = String.join(" ", args);
-                    if (!target.contains(":")) {
-                        Homegui.dataReader.incrementVisit(player.getUniqueId().toString(), args[0]);
-                    }
-                    Bukkit.dispatchCommand(player, "ehome " + target);
+            if (args.length == 0) {
+                HomeGUI gui = new HomeGUI(player.getUniqueId());
+                player.openInventory(gui.getInventory());
+            } else {
+                String target = String.join(" ", args);
+                if (!target.contains(":")) {
+                    Homegui.dataReader.incrementVisit(player.getUniqueId().toString(), args[0]);
                 }
-            } else if (cmd.getName().equalsIgnoreCase(H)) {
-                if (args.length == 0) {
-                    HomeGUI gui = new HomeGUI(player.getUniqueId());
-                    player.openInventory(gui.getInventory());
-                } else if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
-                    if (player.hasPermission("home.rl") || player.isOp()) {
-                        Homegui.PLUGIN.reloadConfig();
-                        sender.sendMessage("§7[§eHomeGUI§7]§f: Config file reloaded");
-                    } else {
-                        sender.sendMessage(ChatColor.RED + "You do not have permission to use that!");
-                    }
-                } else {
-                    Bukkit.dispatchCommand(player, "ehome " + String.join(" ", args));
-                }
+                Bukkit.dispatchCommand(player, "ehome " + target);
             }
         } else {
             sender.sendMessage(ChatColor.RED + "Only players can use this command!");

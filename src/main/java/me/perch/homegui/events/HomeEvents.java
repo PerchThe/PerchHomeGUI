@@ -17,26 +17,52 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
 public class HomeEvents implements Listener {
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onHomeCommand(org.bukkit.event.player.PlayerCommandPreprocessEvent event) {
         String msg = event.getMessage().trim();
         String lower = msg.toLowerCase();
-        if (lower.startsWith("/home ") || lower.startsWith("/ehome ")) {
+        // Only count direct /ehome <name>; /home and /h are already counted in HomeCommand (prevents double-increment!)
+        if (lower.startsWith("/ehome ")) {
             String[] parts = msg.split("\\s+");
             if (parts.length >= 2 && !parts[1].contains(":")) {
                 Homegui.dataReader.incrementVisit(event.getPlayer().getUniqueId().toString(), parts[1]);
             }
         }
+    }
+
+    @EventHandler
+    public void onGuiDrag(InventoryDragEvent event) {
+        if (event.getInventory().getHolder() instanceof me.perch.homegui.gui.HomeGUI
+                || event.getInventory().getHolder() instanceof ChangeIconGUI) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onGuiClose(InventoryCloseEvent event) {
+        if (event.getInventory().getHolder() instanceof ChangeIconGUI) {
+            ChangeIconGUI.activeGui.remove(event.getPlayer().getName());
+        }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        ChangeIconGUI.activeGui.remove(event.getPlayer().getName());
+        ChangeIconGUI.homes.remove(event.getPlayer().getUniqueId().toString());
     }
 
     @EventHandler
@@ -46,16 +72,18 @@ public class HomeEvents implements Listener {
             return;
         }
 
-        if (event.getInventory().getHolder() instanceof ChangeIconGUI) {
+        if (event.getInventory().getHolder() instanceof ChangeIconGUI iconGui) {
+            // Cancel unconditionally FIRST so hotbar swaps (1-9, F) or clicking empty slots when <45 icons NEVER destroy items!
+            event.setCancelled(true);
+
             if (event.getClickedInventory() == null) return;
+            if (event.getClickedInventory().getType() == InventoryType.PLAYER) return;
+
             Player player = (Player) event.getWhoClicked();
             if (event.getCurrentItem() == null) return;
 
             Material type = event.getCurrentItem().getType();
             if (type == Material.AIR) return;
-
-            event.setCancelled(true);
-            if (event.getClickedInventory().getType() == InventoryType.PLAYER) return;
 
             int slot = event.getSlot();
             String playerID = player.getUniqueId().toString();
@@ -65,6 +93,16 @@ public class HomeEvents implements Listener {
                 return;
             }
             String homeName = home.getName();
+
+            if (slot == ChangeIconGUI.SLOT_PREV && type == Material.RED_STAINED_GLASS_PANE) {
+                iconGui.prevPage(player);
+                return;
+            }
+
+            if (slot == ChangeIconGUI.SLOT_NEXT && type == Material.LIME_STAINED_GLASS_PANE) {
+                iconGui.nextPage(player);
+                return;
+            }
 
             if (slot == ChangeIconGUI.SLOT_CUSTOM_ICON) {
                 player.closeInventory();

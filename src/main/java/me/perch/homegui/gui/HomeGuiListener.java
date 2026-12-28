@@ -36,12 +36,11 @@ public class HomeGuiListener implements Listener {
     public void onInventoryClick(InventoryClickEvent e) {
         Inventory top = e.getView().getTopInventory();
         if (!(top.getHolder() instanceof HomeGUI)) return;
+        e.setCancelled(true);
         HomeGUI gui = (HomeGUI) top.getHolder();
 
         int raw = e.getRawSlot();
         if (raw < 0 || raw >= top.getSize()) return;
-
-        e.setCancelled(true);
         if (!(e.getWhoClicked() instanceof Player)) return;
         Player p = (Player) e.getWhoClicked();
 
