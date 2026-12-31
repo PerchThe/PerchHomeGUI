@@ -118,7 +118,7 @@ public final class HomeDialogManager {
                 .build());
 
         Dialog dialog = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(HomeTextUtil.color("&8• &#48ab76Set Home &8•"))
+                .base(DialogBase.builder(HomeTextUtil.color("&#48ab76Set Home"))
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
@@ -356,7 +356,7 @@ public final class HomeDialogManager {
                 .build());
 
         Dialog dialog = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(HomeTextUtil.color("&8• &#48ab76Manage Home &8•"))
+                .base(DialogBase.builder(HomeTextUtil.color("&#48ab76Manage Home"))
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
@@ -419,7 +419,7 @@ public final class HomeDialogManager {
         );
 
         Dialog dialog = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(HomeTextUtil.color("&8• &#48ab76Rename Home &8•"))
+                .base(DialogBase.builder(HomeTextUtil.color("&#48ab76Rename Home"))
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
@@ -553,7 +553,7 @@ public final class HomeDialogManager {
         );
 
         Dialog dialog = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(HomeTextUtil.color("&8• &#48ab76Custom Home Icon &8•"))
+                .base(DialogBase.builder(HomeTextUtil.color("&#48ab76Custom Home Icon"))
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
@@ -623,7 +623,7 @@ public final class HomeDialogManager {
         );
 
         Dialog dialog = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(HomeTextUtil.color("&8• &cDelete Home &8•"))
+                .base(DialogBase.builder(HomeTextUtil.color("&cDelete Home"))
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
