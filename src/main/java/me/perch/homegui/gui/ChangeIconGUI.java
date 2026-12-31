@@ -109,7 +109,7 @@ public class ChangeIconGUI implements InventoryHolder {
             ItemStack prevBtn = new ItemStack(Material.RED_STAINED_GLASS_PANE);
             ItemMeta prevMeta = prevBtn.getItemMeta();
             if (prevMeta != null) {
-                prevMeta.displayName(HomeTextUtil.itemText("&c« Previous Page"));
+                prevMeta.displayName(HomeTextUtil.itemText("&8« &cPrevious Page"));
                 prevBtn.setItemMeta(prevMeta);
             }
             pageInv.setItem(SLOT_PREV, prevBtn);
@@ -118,7 +118,7 @@ public class ChangeIconGUI implements InventoryHolder {
             ItemStack nextBtn = new ItemStack(Material.LIME_STAINED_GLASS_PANE);
             ItemMeta nextMeta = nextBtn.getItemMeta();
             if (nextMeta != null) {
-                nextMeta.displayName(HomeTextUtil.itemText("&#48ab76Next Page »"));
+                nextMeta.displayName(HomeTextUtil.itemText("&#48ab76Next Page &8»"));
                 nextBtn.setItemMeta(nextMeta);
             }
             pageInv.setItem(SLOT_NEXT, nextBtn);

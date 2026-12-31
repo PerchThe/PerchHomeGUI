@@ -194,11 +194,11 @@ public class HomeGUI implements InventoryHolder {
         }
 
         if (page > 0) {
-            built.setItem(SLOT_PREV, navButton(Material.RED_STAINED_GLASS_PANE, "&c« Previous Page",
+            built.setItem(SLOT_PREV, navButton(Material.RED_STAINED_GLASS_PANE, "&8« &cPrevious Page",
                     List.of("&7Go to page &f" + page + "&7/&f" + (max + 1)), "prev", false));
         }
         if (page < max) {
-            built.setItem(SLOT_NEXT, navButton(Material.LIME_STAINED_GLASS_PANE, "&#48ab76Next Page »",
+            built.setItem(SLOT_NEXT, navButton(Material.LIME_STAINED_GLASS_PANE, "&#48ab76Next Page &8»",
                     List.of("&7Go to page &f" + (page + 2) + "&7/&f" + (max + 1)), "next", false));
         }
 
