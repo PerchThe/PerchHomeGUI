@@ -2,12 +2,14 @@ package me.perch.homegui.gui;
 
 import me.perch.homegui.Homegui;
 import me.perch.homegui.playerdata.Home;
+import me.perch.homegui.util.HomeTextUtil;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -16,8 +18,9 @@ import java.util.*;
 public class ChangeIconGUI implements InventoryHolder {
 
     public static final int SLOT_PREV = 45;
-    public static final int SLOT_CUSTOM_ICON = 48;
-    public static final int SLOT_HELD_ITEM = 50;
+    public static final int SLOT_CUSTOM_ICON = 47;
+    public static final int SLOT_BACK = 49;
+    public static final int SLOT_HELD_ITEM = 51;
     public static final int SLOT_NEXT = 53;
     private static final int ICONS_PER_PAGE = 45;
 
@@ -72,45 +75,41 @@ public class ChangeIconGUI implements InventoryHolder {
         int max = getMaxPage();
         this.page = Math.max(0, Math.min(targetPage, max));
 
-        String rawTitle = Homegui.PLUGIN.getConfig().getString("gui-icon-header", "Select Icon");
-        String title = ChatColor.translateAlternateColorCodes('&', rawTitle);
-        if (max > 0) {
-            title = title + " §7(" + (this.page + 1) + "/" + (max + 1) + ")";
-        }
+        String rawTitle = max > 0
+                ? "&8• &#48ab76Select Icon &8(&f" + (this.page + 1) + "&8/&f" + (max + 1) + "&8) •"
+                : "&8• &#48ab76Select Icon &8•";
+        Component title = HomeTextUtil.centerGuiTitle(rawTitle);
 
         Inventory pageInv = Bukkit.createInventory(this, 54, title);
-        String loreMsg = Homegui.PLUGIN.getConfig().getString("icon-select-lore-message", "").replace('&', '§');
 
         int start = this.page * ICONS_PER_PAGE;
         int end = Math.min(start + ICONS_PER_PAGE, validIcons.size());
         int slot = 0;
         for (int i = start; i < end; i++) {
-            ItemStack item = new ItemStack(validIcons.get(i));
+            Material mat = validIcons.get(i);
+            ItemStack item = new ItemStack(mat);
             ItemMeta meta = item.getItemMeta();
-            if (meta != null && !loreMsg.isEmpty()) {
-                meta.setLore(Collections.singletonList(loreMsg));
+            if (meta != null) {
+                meta.displayName(HomeTextUtil.itemText("&#48ab76" + HomeTextUtil.friendlyMaterial(mat)));
+                meta.lore(List.of(HomeTextUtil.itemText("&#7db597Left Click &fto select icon")));
+                meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS);
                 item.setItemMeta(meta);
             }
             pageInv.setItem(slot++, item);
         }
 
-        // Bottom bar filler
-        ItemStack filler = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
-        ItemMeta fillerMeta = filler.getItemMeta();
-        if (fillerMeta != null) {
-            fillerMeta.setDisplayName(" ");
-            filler.setItemMeta(fillerMeta);
-        }
+        // Evergreen Guide-themed bottom bar
+        ItemStack whitePane = pane(Material.WHITE_STAINED_GLASS_PANE);
+        ItemStack greenPane = pane(Material.GREEN_STAINED_GLASS_PANE);
         for (int i = 45; i < 54; i++) {
-            pageInv.setItem(i, filler);
+            pageInv.setItem(i, (i == 45 || i == 48 || i == 50 || i == 53) ? whitePane : greenPane);
         }
 
-        // Pagination buttons when >45 icons are configured (preserves all 54 default icons!)
         if (this.page > 0) {
             ItemStack prevBtn = new ItemStack(Material.RED_STAINED_GLASS_PANE);
             ItemMeta prevMeta = prevBtn.getItemMeta();
             if (prevMeta != null) {
-                prevMeta.setDisplayName("§c« Previous page");
+                prevMeta.displayName(HomeTextUtil.itemText("&c« Previous Page"));
                 prevBtn.setItemMeta(prevMeta);
             }
             pageInv.setItem(SLOT_PREV, prevBtn);
@@ -119,40 +118,60 @@ public class ChangeIconGUI implements InventoryHolder {
             ItemStack nextBtn = new ItemStack(Material.LIME_STAINED_GLASS_PANE);
             ItemMeta nextMeta = nextBtn.getItemMeta();
             if (nextMeta != null) {
-                nextMeta.setDisplayName("§aNext page »");
+                nextMeta.displayName(HomeTextUtil.itemText("&#48ab76Next Page »"));
                 nextBtn.setItemMeta(nextMeta);
             }
             pageInv.setItem(SLOT_NEXT, nextBtn);
         }
 
-        // Custom Icon (Dialog) button
         ItemStack customBtn = new ItemStack(Material.NAME_TAG);
         ItemMeta customMeta = customBtn.getItemMeta();
         if (customMeta != null) {
-            customMeta.setDisplayName("§x§4§8§a§b§7§6§lCustom Icon");
-            customMeta.setLore(Arrays.asList(
-                    "§7Click to type any Minecraft",
-                    "§7item or block name as your icon!",
-                    "§8Example: §fcherry_sapling§8, §flantern"
+            customMeta.displayName(HomeTextUtil.itemText("&#48ab76Custom Icon"));
+            customMeta.lore(List.of(
+                    HomeTextUtil.itemText("&7Type any Minecraft item or block name."),
+                    HomeTextUtil.itemText("&7Example: &#7db597cherry_sapling&7, &#7db597lantern"),
+                    HomeTextUtil.itemText(""),
+                    HomeTextUtil.itemText("&#7db597Click here &fto enter name")
             ));
             customBtn.setItemMeta(customMeta);
         }
         pageInv.setItem(SLOT_CUSTOM_ICON, customBtn);
 
-        // Use Held Item button
+        ItemStack backBtn = new ItemStack(Material.ARROW);
+        ItemMeta backMeta = backBtn.getItemMeta();
+        if (backMeta != null) {
+            backMeta.displayName(HomeTextUtil.itemText("&8« &#7db597Back"));
+            backMeta.lore(List.of(HomeTextUtil.itemText("&#7db597Click here &fto return to Manage Home")));
+            backBtn.setItemMeta(backMeta);
+        }
+        pageInv.setItem(SLOT_BACK, backBtn);
+
         ItemStack heldBtn = new ItemStack(Material.ITEM_FRAME);
         ItemMeta heldMeta = heldBtn.getItemMeta();
         if (heldMeta != null) {
-            heldMeta.setDisplayName("§x§4§8§a§b§7§6§lUse Held Item");
-            heldMeta.setLore(Arrays.asList(
-                    "§7Click to set this home's icon",
-                    "§7to the item in your main hand!"
+            heldMeta.displayName(HomeTextUtil.itemText("&#48ab76Use Held Item"));
+            heldMeta.lore(List.of(
+                    HomeTextUtil.itemText("&7Uses the item in your main hand"),
+                    HomeTextUtil.itemText("&7as this home's icon."),
+                    HomeTextUtil.itemText(""),
+                    HomeTextUtil.itemText("&#7db597Click here &fto apply")
             ));
             heldBtn.setItemMeta(heldMeta);
         }
         pageInv.setItem(SLOT_HELD_ITEM, heldBtn);
 
         return pageInv;
+    }
+
+    private ItemStack pane(Material mat) {
+        ItemStack stack = new ItemStack(mat);
+        ItemMeta meta = stack.getItemMeta();
+        if (meta != null) {
+            meta.displayName(HomeTextUtil.itemText(" "));
+            stack.setItemMeta(meta);
+        }
+        return stack;
     }
 
     public void openInventory(Player player, Home home) {

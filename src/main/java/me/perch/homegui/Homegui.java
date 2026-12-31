@@ -76,6 +76,17 @@ public class Homegui extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        org.bukkit.event.HandlerList.unregisterAll(this);
+        for (org.bukkit.entity.Player p : org.bukkit.Bukkit.getOnlinePlayers()) {
+            try {
+                org.bukkit.inventory.InventoryHolder h = p.getOpenInventory().getTopInventory().getHolder();
+                if (h instanceof me.perch.homegui.gui.HomeGUI || h instanceof me.perch.homegui.gui.ChangeIconGUI) {
+                    p.closeInventory();
+                }
+            } catch (Throwable ignored) {}
+        }
+        me.perch.homegui.gui.ChangeIconGUI.activeGui.clear();
+        me.perch.homegui.gui.ChangeIconGUI.homes.clear();
         if (dataReader != null) {
             dataReader.flushAllSync();
         }

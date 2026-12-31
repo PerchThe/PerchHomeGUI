@@ -16,19 +16,19 @@
 #    > Only use {world} and {location} in home-lore
 #    > Only use {home} and {icon} in icon-select-message
 # ------------------------------------------------------------
-gui-main-header: '&8Your Homes'
-gui-icon-header: '&8Select Home Icon'
-gui-sethome-header: '&8Set Home'
-icon-select-message: '&a&l(!) &aSaved {home} home icon to &n{icon}'
-icon-select-lore-message: '&7Click to select material.'
-home-color: '&b&l'
+gui-main-header: '&8• &#48ab76Homes &8(&f%p&8/&f%tp&8) •'
+gui-icon-header: '&8• &#48ab76Select Icon &8•'
+gui-sethome-header: '&8• &#48ab76Set Home &8•'
+icon-select-message: '&#48ab76Homes &8| &fSaved icon for &#48ab76{home} &fto &#7db597{icon}&f.'
+icon-select-lore-message: '&#7db597Left Click &fto select icon'
+home-color: '&#48ab76'
 home-lore:
+  - '&7World: &#7db597{world}'
   - '&7Location: &f{location}'
-  - '&7World: &f{world}'
-  - ' '
-  - '&7Left-Click to Teleport'
-  - '&7Shift + Right-Click to Delete Home'
-  - '&7Right-Click to Edit Icon'
+  - ''
+  - '&#7db597Left Click &fto teleport'
+  - '&#7db597Right Click &fto manage home'
+  - '&#7db597Shift Right &fto delete home'
 icons:
   - DIRT
   - STONE

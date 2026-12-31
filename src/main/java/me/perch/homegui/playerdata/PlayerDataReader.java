@@ -317,4 +317,36 @@ public class PlayerDataReader {
         }
         saveDataAsync(playerUUID);
     }
+
+    public void renameHome(String playerUUID, String oldName, String newName) {
+        if (oldName == null || newName == null || oldName.equalsIgnoreCase(newName)) return;
+        YamlConfiguration config = getDataConfig(playerUUID);
+        synchronized (config) {
+            if (config.contains(oldName)) {
+                config.set(newName, config.get(oldName));
+                config.set(oldName, null);
+            }
+            if (config.contains("custom_items." + oldName)) {
+                config.set("custom_items." + newName, config.get("custom_items." + oldName));
+                config.set("custom_items." + oldName, null);
+            }
+            if (config.contains("custom_heads." + oldName)) {
+                config.set("custom_heads." + newName, config.get("custom_heads." + oldName));
+                config.set("custom_heads." + oldName, null);
+            }
+        }
+        saveDataAsync(playerUUID);
+
+        YamlConfiguration stats = getStatsConfig(playerUUID);
+        String oldKey = "visits." + oldName.toLowerCase(Locale.ROOT);
+        String newKey = "visits." + newName.toLowerCase(Locale.ROOT);
+        synchronized (stats) {
+            int visits = stats.getInt(oldKey, 0);
+            if (visits > 0) {
+                stats.set(newKey, visits);
+                stats.set(oldKey, null);
+            }
+        }
+        saveStatsAsync(playerUUID);
+    }
 }
