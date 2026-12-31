@@ -104,9 +104,9 @@ public final class HomeDialogManager {
                 }, opts))
                 .build());
 
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back to Homes"))
+        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back to Homes"))
                 .tooltip(HomeTextUtil.color("&#7db597Click here &fto return to your Homes menu."))
-                .width(152)
+                .width(160)
                 .action(DialogAction.customClick((res, aud) -> {
                     if (aud instanceof Player p) {
                         Bukkit.getScheduler().runTask(Homegui.PLUGIN, () -> {
@@ -115,7 +115,7 @@ public final class HomeDialogManager {
                         });
                     }
                 }, opts))
-                .build());
+                .build();
 
         Dialog dialog = Dialog.create(b -> b.empty()
                 .base(DialogBase.builder(net.kyori.adventure.text.Component.empty())
@@ -125,7 +125,7 @@ public final class HomeDialogManager {
                         .body(bodies)
                         .inputs(List.of(nameInput))
                         .build())
-                .type(DialogType.multiAction(buttons, closeButton(opts), 2)));
+                .type(DialogType.multiAction(buttons, backBtn, 2)));
 
         playClick(player, 1.3f);
         player.showDialog(dialog);
@@ -341,10 +341,9 @@ public final class HomeDialogManager {
                 }, opts))
                 .build());
 
-        // 10. Back to Homes
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back to Homes"))
+        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back to Homes"))
                 .tooltip(HomeTextUtil.color("&#7db597Click here &fto return to your Homes menu."))
-                .width(152)
+                .width(160)
                 .action(DialogAction.customClick((res, aud) -> {
                     if (aud instanceof Player p) {
                         Bukkit.getScheduler().runTask(Homegui.PLUGIN, () -> {
@@ -353,7 +352,7 @@ public final class HomeDialogManager {
                         });
                     }
                 }, opts))
-                .build());
+                .build();
 
         Dialog dialog = Dialog.create(b -> b.empty()
                 .base(DialogBase.builder(net.kyori.adventure.text.Component.empty())
@@ -362,7 +361,7 @@ public final class HomeDialogManager {
                         .afterAction(DialogBase.DialogAfterAction.NONE)
                         .body(bodies)
                         .build())
-                .type(DialogType.multiAction(buttons, closeButton(opts), 2)));
+                .type(DialogType.multiAction(buttons, backBtn, 2)));
 
         playClick(player, 1.3f);
         player.showDialog(dialog);
@@ -400,23 +399,24 @@ public final class HomeDialogManager {
         List<ActionButton> buttons = List.of(
                 ActionButton.builder(HomeTextUtil.color("&#48ab76Save Name"))
                         .tooltip(HomeTextUtil.color("&#7db597Click here &fto rename this home."))
-                        .width(152)
+                        .width(180)
                         .action(DialogAction.customClick((res, aud) -> {
                             if (!(aud instanceof Player p)) return;
                             String next = res.getText("new_name");
                             Bukkit.getScheduler().runTask(Homegui.PLUGIN, () -> handleRenameSubmit(p, home, next));
                         }, opts))
-                        .build(),
-                ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back"))
-                        .tooltip(HomeTextUtil.color("&#7db597Click here &fto return to Manage Home."))
-                        .width(152)
-                        .action(DialogAction.customClick((res, aud) -> {
-                            if (aud instanceof Player p) {
-                                Bukkit.getScheduler().runTask(Homegui.PLUGIN, () -> openManageHomeDialog(p, home, null));
-                            }
-                        }, opts))
                         .build()
         );
+
+        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back"))
+                .tooltip(HomeTextUtil.color("&#7db597Click here &fto return to Manage Home."))
+                .width(160)
+                .action(DialogAction.customClick((res, aud) -> {
+                    if (aud instanceof Player p) {
+                        Bukkit.getScheduler().runTask(Homegui.PLUGIN, () -> openManageHomeDialog(p, home, null));
+                    }
+                }, opts))
+                .build();
 
         Dialog dialog = Dialog.create(b -> b.empty()
                 .base(DialogBase.builder(net.kyori.adventure.text.Component.empty())
@@ -426,7 +426,7 @@ public final class HomeDialogManager {
                         .body(bodies)
                         .inputs(List.of(input))
                         .build())
-                .type(DialogType.multiAction(buttons, closeButton(opts), 2)));
+                .type(DialogType.multiAction(buttons, backBtn, 1)));
 
         playClick(player, 1.3f);
         player.showDialog(dialog);
@@ -516,7 +516,7 @@ public final class HomeDialogManager {
         List<ActionButton> buttons = List.of(
                 ActionButton.builder(HomeTextUtil.color("&#48ab76Set Icon"))
                         .tooltip(HomeTextUtil.color("&#7db597Click here &fto apply this icon."))
-                        .width(152)
+                        .width(180)
                         .action(DialogAction.customClick((res, aud) -> {
                             if (!(aud instanceof Player p)) return;
                             String raw = res.getText("icon_name");
@@ -540,17 +540,18 @@ public final class HomeDialogManager {
                                 openManageHomeDialog(p, home, "&#48ab76✔ Icon set to " + HomeTextUtil.friendlyMaterial(mat) + "!");
                             });
                         }, opts))
-                        .build(),
-                ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back"))
-                        .tooltip(HomeTextUtil.color("&#7db597Click here &fto return to Manage Home."))
-                        .width(152)
-                        .action(DialogAction.customClick((res, aud) -> {
-                            if (aud instanceof Player p) {
-                                Bukkit.getScheduler().runTask(Homegui.PLUGIN, () -> openManageHomeDialog(p, home, null));
-                            }
-                        }, opts))
                         .build()
         );
+
+        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back"))
+                .tooltip(HomeTextUtil.color("&#7db597Click here &fto return to Manage Home."))
+                .width(160)
+                .action(DialogAction.customClick((res, aud) -> {
+                    if (aud instanceof Player p) {
+                        Bukkit.getScheduler().runTask(Homegui.PLUGIN, () -> openManageHomeDialog(p, home, null));
+                    }
+                }, opts))
+                .build();
 
         Dialog dialog = Dialog.create(b -> b.empty()
                 .base(DialogBase.builder(net.kyori.adventure.text.Component.empty())
@@ -560,7 +561,7 @@ public final class HomeDialogManager {
                         .body(bodies)
                         .inputs(List.of(input))
                         .build())
-                .type(DialogType.multiAction(buttons, closeButton(opts), 2)));
+                .type(DialogType.multiAction(buttons, backBtn, 1)));
 
         playClick(player, 1.3f);
         player.showDialog(dialog);
@@ -593,7 +594,7 @@ public final class HomeDialogManager {
         List<ActionButton> buttons = List.of(
                 ActionButton.builder(HomeTextUtil.color("&cConfirm Delete"))
                         .tooltip(HomeTextUtil.color("&cPermanently deletes this home.\n\n&#7db597Click here &fto confirm."))
-                        .width(152)
+                        .width(180)
                         .action(DialogAction.customClick((res, aud) -> {
                             if (aud instanceof Player p) {
                                 Bukkit.getScheduler().runTask(Homegui.PLUGIN, () -> {
@@ -607,20 +608,21 @@ public final class HomeDialogManager {
                                 });
                             }
                         }, opts))
-                        .build(),
-                ActionButton.builder(HomeTextUtil.color("&8« &#7db597Cancel"))
-                        .tooltip(HomeTextUtil.color("&#7db597Click here &fto keep this home."))
-                        .width(152)
-                        .action(DialogAction.customClick((res, aud) -> {
-                            if (aud instanceof Player p) {
-                                Bukkit.getScheduler().runTask(Homegui.PLUGIN, () -> {
-                                    p.closeDialog();
-                                    new HomeGUI(p.getUniqueId()).open(p);
-                                });
-                            }
-                        }, opts))
                         .build()
         );
+
+        ActionButton cancelBtn = ActionButton.builder(HomeTextUtil.color("&8« &#7db597Cancel"))
+                .tooltip(HomeTextUtil.color("&#7db597Click here &fto keep this home."))
+                .width(160)
+                .action(DialogAction.customClick((res, aud) -> {
+                    if (aud instanceof Player p) {
+                        Bukkit.getScheduler().runTask(Homegui.PLUGIN, () -> {
+                            p.closeDialog();
+                            new HomeGUI(p.getUniqueId()).open(p);
+                        });
+                    }
+                }, opts))
+                .build();
 
         Dialog dialog = Dialog.create(b -> b.empty()
                 .base(DialogBase.builder(net.kyori.adventure.text.Component.empty())
@@ -629,7 +631,7 @@ public final class HomeDialogManager {
                         .afterAction(DialogBase.DialogAfterAction.NONE)
                         .body(bodies)
                         .build())
-                .type(DialogType.multiAction(buttons, closeButton(opts), 2)));
+                .type(DialogType.multiAction(buttons, cancelBtn, 1)));
 
         playClick(player, 1.0f);
         player.showDialog(dialog);
