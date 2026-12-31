@@ -58,7 +58,6 @@ public final class HomeDialogManager {
 
         List<DialogBody> bodies = new ArrayList<>();
         bodies.add(DialogBody.item(makeGlowingIcon(Material.OAK_DOOR))
-                .description(DialogBody.plainMessage(HomeTextUtil.color("&#48ab76Set Home Here"), 160))
                 .showDecorations(false)
                 .showTooltip(false)
                 .width(20)
@@ -186,7 +185,6 @@ public final class HomeDialogManager {
         String headerLine = "&#48ab76" + HomeTextUtil.safeCap(homeName);
         int headerW = Math.min(300, Math.max(120, HomeTextUtil.estimatePixelWidth(headerLine) + 18));
         bodies.add(DialogBody.item(icon)
-                .description(DialogBody.plainMessage(HomeTextUtil.color(headerLine), headerW))
                 .showDecorations(false)
                 .showTooltip(false)
                 .width(20)
@@ -272,7 +270,7 @@ public final class HomeDialogManager {
 
         // 5. Browse Icon Picker
         buttons.add(ActionButton.builder(HomeTextUtil.color("&#7db597Browse Icons"))
-                .tooltip(HomeTextUtil.color("&#48ab76Icon Picker\n&fChoose from Evergreen's icon gallery.\n\n&#7db597Click here &fto browse."))
+                .tooltip(HomeTextUtil.color("&#48ab76Icon Picker\n&fChoose from the icon gallery.\n\n&#7db597Click here &fto browse."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
                     if (aud instanceof Player p) {
@@ -375,7 +373,6 @@ public final class HomeDialogManager {
     public static void openRenameHomeDialog(Player player, Home home, String statusMessage) {
         List<DialogBody> bodies = new ArrayList<>();
         bodies.add(DialogBody.item(makeGlowingIcon(Material.NAME_TAG))
-                .description(DialogBody.plainMessage(HomeTextUtil.color("&#48ab76Rename &f" + HomeTextUtil.safeCap(home.getName())), 220))
                 .showDecorations(false)
                 .showTooltip(false)
                 .width(20)
@@ -491,7 +488,6 @@ public final class HomeDialogManager {
     public static void openCustomIconDialog(Player player, Home home, String statusMessage) {
         List<DialogBody> bodies = new ArrayList<>();
         bodies.add(DialogBody.item(makeGlowingIcon(Material.ITEM_FRAME))
-                .description(DialogBody.plainMessage(HomeTextUtil.color("&#48ab76Custom Icon &8• &f" + HomeTextUtil.safeCap(home.getName())), 250))
                 .showDecorations(false)
                 .showTooltip(false)
                 .width(20)
@@ -576,7 +572,6 @@ public final class HomeDialogManager {
 
         List<DialogBody> bodies = new ArrayList<>();
         bodies.add(DialogBody.item(new ItemStack(Material.BARRIER))
-                .description(DialogBody.plainMessage(HomeTextUtil.color("&cDelete Home &f" + HomeTextUtil.safeCap(home.getName()) + "?"), 240))
                 .showDecorations(false)
                 .showTooltip(false)
                 .width(20)
