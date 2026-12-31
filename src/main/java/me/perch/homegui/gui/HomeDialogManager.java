@@ -63,6 +63,7 @@ public final class HomeDialogManager {
                 .width(20)
                 .height(20)
                 .build());
+        bodies.add(DialogBody.plainMessage(HomeTextUtil.color("&#48ab76Set Home"), 320));
 
         bodies.add(DialogBody.plainMessage(
                 HomeTextUtil.color("&fCurrent Location: &#7db597" + worldName + " &8• &f" + coords
@@ -117,7 +118,7 @@ public final class HomeDialogManager {
                 .build());
 
         Dialog dialog = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(HomeTextUtil.color("&#48ab76Set Home"))
+                .base(DialogBase.builder(net.kyori.adventure.text.Component.empty())
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
@@ -190,6 +191,7 @@ public final class HomeDialogManager {
                 .width(20)
                 .height(20)
                 .build());
+        bodies.add(DialogBody.plainMessage(HomeTextUtil.color("&#48ab76Manage Home"), 320));
 
         String infoLine = "&7World: &#7db597" + worldDisplay + "  &8•  &7Coords: &f" + coords
                 + (visits > 0 ? "\n&7Total Visits: &#7db597" + visits : "");
@@ -354,7 +356,7 @@ public final class HomeDialogManager {
                 .build());
 
         Dialog dialog = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(HomeTextUtil.color("&#48ab76Manage Home"))
+                .base(DialogBase.builder(net.kyori.adventure.text.Component.empty())
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
@@ -378,6 +380,7 @@ public final class HomeDialogManager {
                 .width(20)
                 .height(20)
                 .build());
+        bodies.add(DialogBody.plainMessage(HomeTextUtil.color("&#48ab76Rename Home"), 320));
 
         bodies.add(DialogBody.plainMessage(
                 HomeTextUtil.color("&fEnter a new name below. Coordinates, icon, and visits are kept."),
@@ -416,7 +419,7 @@ public final class HomeDialogManager {
         );
 
         Dialog dialog = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(HomeTextUtil.color("&#48ab76Rename Home"))
+                .base(DialogBase.builder(net.kyori.adventure.text.Component.empty())
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
@@ -493,6 +496,7 @@ public final class HomeDialogManager {
                 .width(20)
                 .height(20)
                 .build());
+        bodies.add(DialogBody.plainMessage(HomeTextUtil.color("&#48ab76Custom Home Icon"), 320));
 
         bodies.add(DialogBody.plainMessage(
                 HomeTextUtil.color("&fType any Minecraft block or item name.\n&7Example: &#7db597cherry_sapling&7, &#7db597lantern&7, &#7db597moss_block"),
@@ -549,7 +553,7 @@ public final class HomeDialogManager {
         );
 
         Dialog dialog = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(HomeTextUtil.color("&#48ab76Custom Home Icon"))
+                .base(DialogBase.builder(net.kyori.adventure.text.Component.empty())
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
@@ -577,6 +581,7 @@ public final class HomeDialogManager {
                 .width(20)
                 .height(20)
                 .build());
+        bodies.add(DialogBody.plainMessage(HomeTextUtil.color("&cDelete Home"), 320));
 
         bodies.add(DialogBody.plainMessage(
                 HomeTextUtil.color("&fAre you sure you want to permanently delete &#48ab76" + HomeTextUtil.safeCap(home.getName())
@@ -618,7 +623,7 @@ public final class HomeDialogManager {
         );
 
         Dialog dialog = Dialog.create(b -> b.empty()
-                .base(DialogBase.builder(HomeTextUtil.color("&cDelete Home"))
+                .base(DialogBase.builder(net.kyori.adventure.text.Component.empty())
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
