@@ -47,6 +47,13 @@ public class HomeGuiListener implements Listener {
         ItemMeta meta = clicked.getItemMeta();
         if (meta == null) return;
 
+        String filterName = meta.getPersistentDataContainer().get(HomeGUI.PDC_KEY_WORLD_FILTER, PersistentDataType.STRING);
+        if (filterName != null && !filterName.isEmpty()) {
+            p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.2f, 1.25f);
+            gui.setWorldFilter(p, HomeGUI.WorldFilter.fromName(filterName));
+            return;
+        }
+
         String nav = meta.getPersistentDataContainer().get(HomeGUI.PDC_KEY_NAV, PersistentDataType.STRING);
         if ("prev".equalsIgnoreCase(nav)) {
             p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.2f, 1.15f);

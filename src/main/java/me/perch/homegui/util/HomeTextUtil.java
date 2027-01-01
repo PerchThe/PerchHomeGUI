@@ -61,25 +61,36 @@ public final class HomeTextUtil {
         return w;
     }
 
-    public static String friendlyWorld(String raw) {
-        if (raw == null || raw.isBlank()) return "Unknown";
-        String resolved = raw;
+    public static String normalizeWorldName(String raw) {
+        if (raw == null || raw.isBlank()) return "";
+        String resolved = raw.trim();
         try {
-            UUID uid = UUID.fromString(raw);
+            UUID uid = UUID.fromString(resolved);
             World w = Bukkit.getWorld(uid);
             if (w != null) resolved = w.getName();
         } catch (IllegalArgumentException ignored) {
-            World w = Bukkit.getWorld(raw);
+            World w = Bukkit.getWorld(resolved);
             if (w != null) resolved = w.getName();
         }
-        return switch (resolved.toLowerCase(Locale.ROOT)) {
+        String lower = resolved.toLowerCase(Locale.ROOT);
+        int colon = lower.indexOf(':');
+        if (colon >= 0 && colon + 1 < lower.length()) {
+            lower = lower.substring(colon + 1);
+        }
+        return lower;
+    }
+
+    public static String friendlyWorld(String raw) {
+        if (raw == null || raw.isBlank()) return "Unknown";
+        String lower = normalizeWorldName(raw);
+        return switch (lower) {
             case "world", "overworld" -> "Overworld";
-            case "world_nether", "nether" -> "Nether";
+            case "world_nether", "the_nether", "nether" -> "Nether";
             case "world_the_end", "the_end", "end" -> "The End";
-            case "resource", "resource_world" -> "Resource";
-            case "resource_nether" -> "Resource Nether";
-            case "resource_the_end", "resource_end" -> "Resource End";
-            default -> capitalizeWords(resolved.replace('_', ' '));
+            case "resource", "resource_world", "resource_overworld", "resourceoverworld" -> "Resource Overworld";
+            case "resource_nether", "resourcenether" -> "Resource Nether";
+            case "resource_the_end", "resource_end", "resourceend" -> "Resource End";
+            default -> capitalizeWords(lower.replace('_', ' '));
         };
     }
 
