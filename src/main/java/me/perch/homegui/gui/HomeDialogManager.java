@@ -330,6 +330,12 @@ public final class HomeDialogManager {
                 }, opts))
                 .build());
 
+        // Sort utility actions longest-to-shortest between Teleport Now (top) and Delete Home (bottom)
+        if (buttons.size() > 2) {
+            buttons.subList(1, buttons.size())
+                    .sort(java.util.Comparator.comparingInt((ActionButton b) -> pixelWidth(b.label())).reversed());
+        }
+
         // 9. Delete Home
         buttons.add(ActionButton.builder(HomeTextUtil.color("&#ffb3b3Delete Home"))
                 .tooltip(HomeTextUtil.color("&cDelete Home\n&fOpens a confirmation prompt before deleting.\n\n&#7db597Click here &fto continue."))
@@ -668,6 +674,22 @@ public final class HomeDialogManager {
                     }
                 }, opts))
                 .build();
+    }
+
+    private static int pixelWidth(Component component) {
+        if (component == null) return 0;
+        String plain = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(component);
+        int w = 0;
+        for (int i = 0; i < plain.length(); i++) {
+            w += switch (plain.charAt(i)) {
+                case 'i', '!', '.', ',', ':', ';', '|' -> 2;
+                case '\'', 'l', '`' -> 3;
+                case 'I', 't', ' ', '[', ']' -> 4;
+                case '"', '*', '(', ')', '{', '}', '<', '>', 'f', 'k' -> 5;
+                default -> 6;
+            };
+        }
+        return w;
     }
 
     private static ItemStack makeGlowingIcon(Material mat) {
