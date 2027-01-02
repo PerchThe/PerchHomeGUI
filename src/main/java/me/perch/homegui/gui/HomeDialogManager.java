@@ -84,7 +84,7 @@ public final class HomeDialogManager {
         ClickCallback.Options opts = callbackOpts();
         List<ActionButton> buttons = new ArrayList<>();
 
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&#48ab76Create Home"))
+        buttons.add(ActionButton.builder(HomeTextUtil.color("&#98fbcb✔ &fCreate Home"))
                 .tooltip(HomeTextUtil.color("&#48ab76Create Home\n&fSaves your current location under this name.\n\n&#7db597Click here &fto create."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -94,7 +94,7 @@ public final class HomeDialogManager {
                 }, opts))
                 .build());
 
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&#7db597Create + Held Icon"))
+        buttons.add(ActionButton.builder(HomeTextUtil.color("&fCreate + Held Icon"))
                 .tooltip(HomeTextUtil.color("&#48ab76Create with Held Icon\n&fSaves this home and uses the item in your main hand as its icon.\n\n&#7db597Click here &fto create."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -104,7 +104,7 @@ public final class HomeDialogManager {
                 }, opts))
                 .build());
 
-        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back to Homes"))
+        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&#b8f2d0« &fBack to Homes"))
                 .tooltip(HomeTextUtil.color("&#7db597Click here &fto return to your Homes menu."))
                 .width(160)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -205,7 +205,7 @@ public final class HomeDialogManager {
         List<ActionButton> buttons = new ArrayList<>();
 
         // 1. Teleport Now
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&#48ab76Teleport Now"))
+        buttons.add(ActionButton.builder(HomeTextUtil.color("&#98fbcb» &fTeleport Now"))
                 .tooltip(HomeTextUtil.color("&#48ab76Teleport\n&fWarp to &#7db597" + homeName + "&f.\n\n&#7db597Click here &fto teleport."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -220,7 +220,7 @@ public final class HomeDialogManager {
                 .build());
 
         // 2. Relocate Here
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&#7db597Relocate Here"))
+        buttons.add(ActionButton.builder(HomeTextUtil.color("&fRelocate Here"))
                 .tooltip(HomeTextUtil.color("&#48ab76Relocate Home\n&fMoves &#7db597" + homeName + " &fto your current position.\n\n&#7db597Click here &fto relocate."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -239,7 +239,7 @@ public final class HomeDialogManager {
                 .build());
 
         // 3. Rename Home
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&#7db597Rename Home"))
+        buttons.add(ActionButton.builder(HomeTextUtil.color("&fRename Home"))
                 .tooltip(HomeTextUtil.color("&#48ab76Rename Home\n&fKeeps your exact coordinates, icon, and visits.\n\n&#7db597Click here &fto rename."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -250,7 +250,7 @@ public final class HomeDialogManager {
                 .build());
 
         // 4. Use Held Item Icon
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&#7db597Use Held Icon"))
+        buttons.add(ActionButton.builder(HomeTextUtil.color("&fUse Held Icon"))
                 .tooltip(HomeTextUtil.color("&#48ab76Use Held Item\n&fSets this home's icon to the item in your main hand.\n\n&#7db597Click here &fto apply."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -271,7 +271,7 @@ public final class HomeDialogManager {
                 .build());
 
         // 5. Browse Icon Picker
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&#7db597Browse Icons"))
+        buttons.add(ActionButton.builder(HomeTextUtil.color("&fBrowse Icons"))
                 .tooltip(HomeTextUtil.color("&#48ab76Icon Picker\n&fChoose from the icon gallery.\n\n&#7db597Click here &fto browse."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -285,7 +285,7 @@ public final class HomeDialogManager {
                 .build());
 
         // 6. Custom Icon Name
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&#7db597Custom Icon Name"))
+        buttons.add(ActionButton.builder(HomeTextUtil.color("&fCustom Icon Name"))
                 .tooltip(HomeTextUtil.color("&#48ab76Custom Icon\n&fType any Minecraft block or item name.\n\n&#7db597Click here &fto type."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -296,7 +296,7 @@ public final class HomeDialogManager {
                 .build());
 
         // 7. Reset Icon
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&7Reset Icon"))
+        buttons.add(ActionButton.builder(HomeTextUtil.color("&#d4d4d4Reset Icon"))
                 .tooltip(HomeTextUtil.color("&#48ab76Reset Icon\n&fRestores the default Grass Block icon.\n\n&#7db597Click here &fto reset."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -311,7 +311,7 @@ public final class HomeDialogManager {
                 .build());
 
         // 8. Copy Coordinates
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&#7db597Copy Coords"))
+        buttons.add(ActionButton.builder(HomeTextUtil.color("&fCopy Coords"))
                 .tooltip(HomeTextUtil.color("&#48ab76Copy Coordinates\n&fSends clickable coordinates in chat.\n\n&#7db597Click here &fto copy."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -331,7 +331,7 @@ public final class HomeDialogManager {
                 .build());
 
         // 9. Delete Home
-        buttons.add(ActionButton.builder(HomeTextUtil.color("&cDelete Home"))
+        buttons.add(ActionButton.builder(HomeTextUtil.color("&#ffb3b3Delete Home"))
                 .tooltip(HomeTextUtil.color("&cDelete Home\n&fOpens a confirmation prompt before deleting.\n\n&#7db597Click here &fto continue."))
                 .width(152)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -341,7 +341,7 @@ public final class HomeDialogManager {
                 }, opts))
                 .build());
 
-        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back to Homes"))
+        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&#b8f2d0« &fBack to Homes"))
                 .tooltip(HomeTextUtil.color("&#7db597Click here &fto return to your Homes menu."))
                 .width(160)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -397,7 +397,7 @@ public final class HomeDialogManager {
 
         ClickCallback.Options opts = callbackOpts();
         List<ActionButton> buttons = List.of(
-                ActionButton.builder(HomeTextUtil.color("&#48ab76Save Name"))
+                ActionButton.builder(HomeTextUtil.color("&#98fbcb✔ &fSave Name"))
                         .tooltip(HomeTextUtil.color("&#7db597Click here &fto rename this home."))
                         .width(180)
                         .action(DialogAction.customClick((res, aud) -> {
@@ -408,7 +408,7 @@ public final class HomeDialogManager {
                         .build()
         );
 
-        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back"))
+        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&#b8f2d0« &fBack"))
                 .tooltip(HomeTextUtil.color("&#7db597Click here &fto return to Manage Home."))
                 .width(160)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -514,7 +514,7 @@ public final class HomeDialogManager {
 
         ClickCallback.Options opts = callbackOpts();
         List<ActionButton> buttons = List.of(
-                ActionButton.builder(HomeTextUtil.color("&#48ab76Set Icon"))
+                ActionButton.builder(HomeTextUtil.color("&#98fbcb✔ &fSet Icon"))
                         .tooltip(HomeTextUtil.color("&#7db597Click here &fto apply this icon."))
                         .width(180)
                         .action(DialogAction.customClick((res, aud) -> {
@@ -543,7 +543,7 @@ public final class HomeDialogManager {
                         .build()
         );
 
-        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&8« &#7db597Back"))
+        ActionButton backBtn = ActionButton.builder(HomeTextUtil.color("&#b8f2d0« &fBack"))
                 .tooltip(HomeTextUtil.color("&#7db597Click here &fto return to Manage Home."))
                 .width(160)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -592,7 +592,7 @@ public final class HomeDialogManager {
 
         ClickCallback.Options opts = callbackOpts();
         List<ActionButton> buttons = List.of(
-                ActionButton.builder(HomeTextUtil.color("&cConfirm Delete"))
+                ActionButton.builder(HomeTextUtil.color("&#ffb3b3Confirm Delete"))
                         .tooltip(HomeTextUtil.color("&cPermanently deletes this home.\n\n&#7db597Click here &fto confirm."))
                         .width(180)
                         .action(DialogAction.customClick((res, aud) -> {
@@ -611,7 +611,7 @@ public final class HomeDialogManager {
                         .build()
         );
 
-        ActionButton cancelBtn = ActionButton.builder(HomeTextUtil.color("&8« &#7db597Cancel"))
+        ActionButton cancelBtn = ActionButton.builder(HomeTextUtil.color("&#b8f2d0« &fCancel"))
                 .tooltip(HomeTextUtil.color("&#7db597Click here &fto keep this home."))
                 .width(160)
                 .action(DialogAction.customClick((res, aud) -> {
@@ -657,7 +657,7 @@ public final class HomeDialogManager {
     }
 
     private static ActionButton closeButton(ClickCallback.Options opts) {
-        return ActionButton.builder(HomeTextUtil.color("&cClose"))
+        return ActionButton.builder(HomeTextUtil.color("&#ffb3b3Close"))
                 .tooltip(HomeTextUtil.color("&#7db597Click here &fto close."))
                 .width(120)
                 .action(DialogAction.customClick((res, aud) -> {
