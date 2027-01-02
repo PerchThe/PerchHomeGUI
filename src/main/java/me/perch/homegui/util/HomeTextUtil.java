@@ -84,9 +84,9 @@ public final class HomeTextUtil {
         if (raw == null || raw.isBlank()) return "Unknown";
         String lower = normalizeWorldName(raw);
         return switch (lower) {
-            case "world", "overworld" -> "Overworld";
-            case "world_nether", "the_nether", "nether" -> "Nether";
-            case "world_the_end", "the_end", "end" -> "The End";
+            case "nest", "world", "overworld" -> "Overworld";
+            case "nest_nether", "world_nether", "the_nether", "nether" -> "Nether";
+            case "nest_the_end", "world_the_end", "the_end", "end" -> "The End";
             case "resource", "resource_world", "resource_overworld", "resourceoverworld" -> "Resource Overworld";
             case "resource_nether", "resourcenether" -> "Resource Nether";
             case "resource_the_end", "resource_end", "resourceend" -> "Resource End";

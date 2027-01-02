@@ -66,9 +66,9 @@ public class HomeGUI implements InventoryHolder {
         public static WorldFilter classifyWorld(String rawWorld) {
             String key = HomeTextUtil.normalizeWorldName(rawWorld);
             return switch (key) {
-                case "world", "overworld" -> OVERWORLD;
-                case "world_nether", "the_nether", "nether" -> NETHER;
-                case "world_the_end", "the_end", "end" -> THE_END;
+                case "nest", "world", "overworld" -> OVERWORLD;
+                case "nest_nether", "world_nether", "the_nether", "nether" -> NETHER;
+                case "nest_the_end", "world_the_end", "the_end", "end" -> THE_END;
                 case "resource", "resource_world", "resource_overworld", "resourceoverworld" -> RESOURCE_OVERWORLD;
                 case "resource_nether", "resourcenether" -> RESOURCE_NETHER;
                 case "resource_the_end", "resource_end", "resourceend" -> RESOURCE_END;
